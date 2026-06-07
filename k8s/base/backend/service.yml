@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: skillpulse-backend-service
+  namespace: skillpulse-ns
+spec:
+  type: ClusterIP
+  selector: 
+    app: skillpulse-backend-app
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP

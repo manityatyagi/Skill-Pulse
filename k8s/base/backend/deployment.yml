@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skillpulse-backend-deployment
+  namespace: skillpulse-ns
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+        
+  selector:
+    matchLabels:
+      app: skillpulse-backend-app
+  template: 
+    metadata:
+      labels:
+        app: skillpulse-backend-app
+    spec:
+      containers:
+        - name: skillpulse-backend
+          image: manitya19tyagi/skillpulse-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /skills
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timoutSeconds: 5
+            successThreshold: 4
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080 
+            initialDelaySeconds: 7
+            periodSeconds: 3
+            timoutSeconds: 4
+            successThreshold: 3

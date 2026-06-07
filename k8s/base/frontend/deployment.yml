@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skillpulse-frontend-deployment 
+  namespace: skillpulse-ns
+  labels:
+    app: skillpulse-frontend-app 
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  selector:
+    matchLabels:
+       app: skillpulse-frontend-app
+  template:
+    metadata:
+      labels:
+        app: skillpulse-frontend-app
+    spec:
+      containers:
+        - name: skillpulse-frontend 
+          image: manitya19tyagi/skillpulse-frontend:latest 
+          imagePullPolicy: IfNotPresent
+          ports:
+          - containerPort: 80
+            protocol: TCP 
+            
