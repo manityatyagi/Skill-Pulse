@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: skillpulse-config
+  namespace: skillpulse-app-ns
+data:
+  APP_ENV: dev
+  APP_PORT: "8080"
+  DB_HOST: mysql-service
+  DB_PORT: "3306"
+  DB_NAME: skillpulse

@@ -1,5 +1,4 @@
 services:
-  # MySQL Database
   db:
     image: mysql:8.4
     restart: unless-stopped
